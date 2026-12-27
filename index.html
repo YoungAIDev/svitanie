@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Svitanie – denník nálady</title>
+<meta name="description" content="Denník nálady, dychové cvičenia, zvuky na upokojenie a plán na ťažké chvíle.">
+<meta name="theme-color" content="#0a0608"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Svitanie">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}[hidden]{display:none!important}
+body{background:#0a0608;color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em}
+h1{font-size:clamp(46px,9vw,110px);line-height:.95;text-shadow:0 0 40px #fff6,0 0 80px #fff3,0 0 120px #ffffff1a}
+h2{font-size:clamp(32px,4vw,42px);line-height:1.1;margin-bottom:10px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:99px;padding:10px 22px;background:#ffffff1f;font-weight:500;font-size:15px;transition:background .3s}
+button:hover{background:#ffffff33}button:disabled{opacity:.45;cursor:default}
+.white{background:#fff;color:#000;box-shadow:0 0 20px #ffffff4d,0 0 40px #ffffff1a}.white:hover{background:#ffffffe6}
+input,textarea{width:100%;border:1px solid #ffffff40;background:#010a1766;border-radius:22px;padding:11px 18px;min-height:46px}::placeholder{color:#ffffffb3}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+a{color:#fff}.muted{color:#ffffffc7;font-size:15px}
+.glass{position:relative;background:#010a178c;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:inset 0 1px 1px #ffffff1a;border-radius:30px;padding:clamp(20px,3vw,34px)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:linear-gradient(180deg,#ffffff73,#ffffff26 20%,#fff0 40%,#fff0 60%,#ffffff26 80%,#ffffff73);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.wrap{position:relative;max-width:1120px;margin:auto;padding:120px max(16px,4vw) 70px}
+.blue{background:linear-gradient(180deg,#010a17,#0a4267 30%,#20658e 60%,#6badc4)}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:8px 16px}.chips [aria-pressed=true]{background:#fff;color:#000}
+label.f{display:block;font-weight:500;margin-top:18px}label.f>input,label.f>textarea{margin-top:6px;font-weight:400;min-height:46px}label.f>textarea{min-height:92px}
+textarea{resize:vertical;display:block}.stack>*+*{margin-top:20px}
+.page{min-height:100vh}.page h1{font-size:clamp(46px,7vw,80px)}.lead{max-width:40em;margin-top:14px;color:#ffffffe0}
+</style></head><body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px max(16px,4vw);background:linear-gradient(#0a0608 72%,#0a060800)}
+.brand{font:600 30px/1 "Dancing Script",cursive;background:none!important;padding:0}
+header nav{display:flex;gap:clamp(8px,3vw,32px)}header nav button{background:none;padding:8px;color:#fffc;letter-spacing:.02em}
+header nav button:hover,header nav [aria-current]{color:#fff}header [aria-current]{text-decoration:underline;text-underline-offset:8px}
+.right{display:flex;gap:6px;align-items:center}
+#burger{display:none;background:none;padding:0;width:44px;position:relative;z-index:61}
+#burger i{position:absolute;left:10px;width:24px;height:2px;background:#fff;transition:transform .5s var(--ease),opacity .3s}
+#burger i:nth-child(1){top:12px}#burger i:nth-child(2){top:21px}#burger i:nth-child(3){top:30px}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}#burger[aria-expanded=true] i:nth-child(2){opacity:0;transform:scale(0)}#burger[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:49;visibility:hidden;transition:visibility 0s .5s}#menu.open{visibility:visible;transition:none}
+#shade{position:absolute;inset:0;background:#0008;opacity:0;transition:opacity .4s}.open #shade{opacity:1}
+#menu>div:last-child{position:absolute;inset:0 0 0 auto;width:85%;max-width:340px;background:#0a0608f2;border-left:1px solid #ffffff1a;padding:100px 28px 36px;display:flex;flex-direction:column;gap:8px;transform:translateX(100%);transition:transform .5s var(--ease)}
+#menu.open>div:last-child{transform:none}
+#menu div button{font:400 34px/1.2 "Instrument Serif",serif;text-align:left;background:none;padding:10px 0;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s var(--ease)}
+#menu.open div button{opacity:1;transform:none}#menu.open button:nth-child(1){transition-delay:.15s}#menu.open button:nth-child(2){transition-delay:.225s}#menu.open button:nth-child(3){transition-delay:.3s}#menu.open button:nth-child(4){transition-delay:.35s}#menu.open button:nth-child(5){transition-delay:.4s}
+#menu div .white{margin-top:auto;background:#fff;font:500 16px Inter,sans-serif;text-align:center;padding:14px}#menu.open div .white{transition-delay:.45s}
+@media(max-width:760px){header nav{display:none}#burger{display:block}}
+</style>
+<header><button class="brand" data-go="uvod" aria-label="Svitanie, úvod">Svitanie</button>
+<nav aria-label="Hlavné menu"><button data-go="dnes" data-tab>Dnes</button><button data-go="upokojenie" data-tab>Upokojenie</button><button data-go="myslienky" data-tab>Myšlienky</button><button data-go="prehlad" data-tab>Prehľad</button></nav>
+<div class="right"><button class="white" data-go="pomoc" data-tab>Pomoc</button><button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Otvoriť menu"><i></i><i></i><i></i></button></div></header>
+<div id="menu" inert><div id="shade"></div><div><button data-go="uvod">Úvod</button><button data-go="dnes">Dnes</button><button data-go="upokojenie">Upokojenie</button><button data-go="myslienky">Myšlienky</button><button data-go="prehlad">Prehľad</button><button class="white" data-go="pomoc">Kontakty na pomoc</button></div></div>
+
+<main>
+<section id="v-uvod">
+<style>
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 16px 110px;background:linear-gradient(180deg,#130c1c,#3b2340 38%,#8c4a58 66%,#d98a6c 88%)}
+.sun{position:absolute;--w:clamp(620px,90vw,1100px);left:50%;top:72%;width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);background:radial-gradient(circle,#fffaf0 0 7%,#ffe2ad 9%,#ffc48a8c 18%,#ff9c7a40 36%,#ff9c7a00 62%);transition:transform 1.8s var(--ease),opacity 1.8s}
+.sea{position:absolute;left:-10%;bottom:-2px;width:max(120%,1200px);height:52%;animation:drift 50s ease-in-out infinite alternate}
+.sea.b{height:36%;left:-20%;animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate3d(6%,0,0)}}
+.veil{position:absolute;inset:0;background:linear-gradient(#0003,#0a060859 55%,#0003 80%,#010a17)}
+#v-uvod .sub{font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.cta button{padding:14px 32px}.hero .cta button:not(.white){background:#0a0608a6}
+#quote{position:relative;overflow:hidden;min-height:100vh;display:grid;place-items:center;text-align:center;padding:150px 16px}
+#bow{position:absolute;inset:0 0 auto;height:620px;will-change:transform;background:radial-gradient(ellipse 62% 96% at 50% 108%,#fff0 69%,#8f7bd63d 73%,#5aa9e64d 77%,#6fd3a34d 81%,#ffe08a57 85%,#ff9f6b57 89%,#ff6f7a47 93%,#fff0 98%);-webkit-mask:linear-gradient(#000 45%,#0000);mask:linear-gradient(#000 45%,#0000)}
+.cl{position:absolute;width:650px;opacity:0;will-change:transform}#cl{left:-260px;bottom:8%}#cr{right:-300px;bottom:14%}
+
+@media(max-width:760px){.cl{width:440px}#cl{left:-190px;bottom:1%}#cr{right:-200px;bottom:5%}}
+#quote p{position:relative;max-width:22em;font:400 clamp(27px,3.7vw,42px)/1.42 "Instrument Serif",serif;text-shadow:0 1px 22px #010a17b3}
+.feat{background:linear-gradient(180deg,#6badc4,#20658e 30%,#0a4267 65%,#010a17)}.feat .wrap{padding-top:80px}.feat>.wrap>h2{color:#010a17;font-size:clamp(40px,6vw,68px);max-width:12em}
+.fs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:30px}.fs button{grid-column:span 2;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;font-weight:400;white-space:normal}
+.fs button:hover{background:#010a17cc}.fs button:nth-child(-n+2){grid-column:span 3;min-height:270px}.fs b{font:400 32px/1.1 "Instrument Serif",serif}.fs svg{width:46px;height:46px;margin-bottom:auto;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.fs button,.fs button:nth-child(-n+2){grid-column:1/-1;min-height:180px}}
+.how{background:#010a17}.how .wrap{padding-top:60px}.how ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:24px 0 70px}.how li{border-top:1px solid #ffffff59;padding-top:16px}.how li b{display:block;font:400 28px/1.2 "Instrument Serif",serif;margin-bottom:6px}
+@media(max-width:760px){.how ol{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1px solid #ffffff40;padding:6px 0}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:500}summary::after{content:"+";font-size:24px;font-weight:300}[open]>summary::after{content:"–"}details p{padding:0 0 14px;color:#ffffffd9;max-width:44em}
+footer{background:linear-gradient(180deg,#010a17,#3b2340 60%,#8c4a58);text-align:center}footer h2{font-size:clamp(44px,7vw,84px)}footer .cta{margin:26px 0 60px}
+</style>
+<div class="hero"><div class="sun"></div>
+<canvas class="sea" width="1600" height="500" data-k="sea" data-lit="255,196,170" data-sh="122,68,92" aria-hidden="true"></canvas>
+<canvas class="sea b" width="1600" height="420" data-k="sea" data-lit="196,132,146" data-sh="38,24,48" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<div class="in"><h1>Jemný začiatok. Pokojnejší deň.</h1><p class="sub">Denník nálady, dychové cvičenia, zvuky na upokojenie a váš plán na ťažké chvíle na jednom mieste.</p>
+<div class="cta"><button class="white" data-go="dnes">Začať dnešný deň</button><button data-go="upokojenie">Potrebujem sa upokojiť</button></div></div>
+<button class="exp" id="hsound" aria-pressed="false"><i></i><span>Zvuk vĺn<br><span id="hstate">zapnúť</span></span></button></div>
+<div id="quote" class="blue"><div id="bow"></div>
+<canvas class="cl" id="cl" width="900" height="480" data-k="one" data-lit="255,255,255" data-sh="168,200,220" aria-hidden="true"></canvas><canvas class="cl" id="cr" width="900" height="480" data-k="one" data-lit="255,255,255" data-sh="168,200,220" aria-hidden="true"></canvas>
+<p>Aj ťažký deň sa dá prejsť po malých krokoch. Netreba byť v poriadku, stačí si na chvíľu všimnúť, ako vám je. Bez hodnotenia, bez naháňania, vaším tempom.</p></div>
+<div class="feat"><div class="wrap"><h2>Všetko, čo môžete začať používať hneď</h2><div class="fs">
+<button class="glass" data-go="dnes"><svg viewBox="0 0 24 24"><path d="M2 19h20M6 15a6 6 0 0112 0M12 4v2M4 9l1.500 1M20 9l-1.500 1"/></svg><b>Denník nálady</b>Nálada, čo na ňu vplývalo, malé kroky, tri dobré veci a poznámka.</button>
+<button class="glass" data-go="upokojenie"><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 10-3-3M3 13h15a3 3 0 11-3 3M3 17h7"/></svg><b>Dych a zvuky</b>Tri rytmy dychu, vlny, dážď alebo vietor a cvičenie piatich zmyslov.</button>
+<button class="glass" data-go="myslienky"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg><b>Ťažké myšlienky</b>Štyri otázky, ktoré pomôžu pozrieť sa na myšlienku s odstupom.</button>
+<button class="glass" data-go="prehlad"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><b>Prehľad</b>Kalendár, súvislosti a hľadanie v záznamoch. Text sa dá skopírovať pre lekára.</button>
+<button class="glass" data-go="pomoc"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"/></svg><b>Plán pomoci</b>Čo vám pomáha, komu zavolať a overené krízové linky.</button>
+</div></div></div>
+<div class="how"><div class="wrap"><h2>Prvý záznam zvládnete za chvíľu</h2><ol><li><b>Vyberte náladu</b>Päť možností, žiadna nie je zlá.</li><li><b>Pridajte, na čo máte silu</b>Jeden krok, jedno slovo alebo nič.</li><li><b>Vráťte sa, keď chcete</b>Vynechané dni nič nepokazia a dajú sa doplniť.</li></ol>
+<h2>Dobré vedieť</h2>
+<details open><summary>Kto vidí moje záznamy?</summary><p>Ukladajú sa len v tomto prehliadači a nikam sa neposielajú. Uvidí ich však každý, kto používa rovnaký prehliadač na tomto zariadení. Vymazaním údajov prehliadača sa stratia, preto si občas uložte zálohu v Prehľade.</p></details>
+<details><summary>Funguje to na iPhone aj na počítači?</summary><p>Áno. Každé zariadenie má vlastné záznamy. Preniesť ich môžete zálohou: v Prehľade ju na jednom zariadení uložíte a na druhom načítate.</p></details>
+<details><summary>Nahrádza Svitanie lekára alebo terapiu?</summary><p>Nie. Je to denník, neurčuje diagnózu a záznamy nikto nesleduje. Ak ťažkosti trvajú dlhšie než dva týždne alebo vám bránia v bežnom živote, obráťte sa na lekára alebo psychológa.</p></details>
+</div></div>
+<footer><div class="wrap"><h2>Ako vám je práve teraz?</h2><div class="cta"><button class="white" data-go="dnes">Otvoriť denník</button></div><p>V kríze volajte IPčko <a href="tel:0800500333">0800 500 333</a>, pri ohrození života <a href="tel:112">112</a>.</p></div></footer>
+</section>
+<section id="v-dnes">
+<style>
+.hero>.in{position:relative;width:100%;max-width:1000px}
+.day{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px}.day button{padding:0;width:44px;font-size:22px;line-height:1}
+.hero .sub{margin:20px auto 28px;max-width:36em;color:#ffffffe0}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:680px;margin:auto;padding:10px;background:#0a06088c}
+.moods button{border-radius:22px;background:none;padding:12px 2px;min-height:96px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(13px,1.8vw,15px);line-height:1.2}
+.moods button:hover:enabled{background:#ffffff24}.moods button[aria-pressed=true]{background:#fff;color:#000;box-shadow:0 0 20px #ffffff4d}.moods svg{width:36px;height:36px;flex:none}
+#care{max-width:680px;margin:14px auto 0;background:#0a0608d9}#care h2{font-size:30px}#care button{margin-top:16px}
+.exp{position:absolute;left:32px;bottom:28px;display:flex;gap:12px;align-items:center;text-align:left;background:none!important;padding:0;font-size:13px;line-height:1.35}.exp i{width:40px;height:40px;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center}.exp i::before{content:"";width:12px;height:2px;background:#fff}
+@media(max-width:760px){.exp{left:50%;transform:translateX(-50%)}}
+#day2 .wrap{padding-top:90px}
+#steps{display:grid;gap:8px;margin:18px 0}.step{display:flex;gap:6px}
+.step>button{background:#ffffff1a}.step>button:first-child{flex:1;display:flex;gap:12px;align-items:center;text-align:left;padding:11px 16px}
+.step i{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #fffc;display:grid;place-items:center}
+.step [aria-pressed=true]{background:#fff;color:#000}.step [aria-pressed=true] i{background:#0a4267;border-color:#0a4267}
+.step [aria-pressed=true] i::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.add{display:flex;gap:8px}.add button{flex:none}
+#note{min-height:170px;margin:14px 0 12px}#v-dnes .good{display:grid;gap:8px;margin-top:14px}
+</style>
+<div class="hero"><div class="sun" id="sun"></div>
+<canvas class="sea" width="1600" height="500" data-k="sea" data-lit="255,196,170" data-sh="122,68,92" aria-hidden="true"></canvas>
+<canvas class="sea b" width="1600" height="420" data-k="sea" data-lit="196,132,146" data-sh="38,24,48" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<div class="in"><div class="day"><button id="prev" aria-label="Predchádzajúci deň">‹</button><span id="dayname"></span><button id="next" aria-label="Nasledujúci deň">›</button></div>
+<h1 id="ask">Ako vám je dnes?</h1><p class="sub">Vyberte, čo je najbližšie. Žiadna odpoveď nie je zlá.</p>
+<div class="moods glass" id="moods" role="group" aria-label="Nálada"></div>
+<div id="care" class="glass" hidden><h2 id="careh"></h2><p id="caret"></p><button class="white" data-go="pomoc">Ukázať kontakty na pomoc</button></div></div>
+<button class="exp" data-go="upokojenie"><i></i><span>Pokojný dych<br>na dve minúty</span></button></div>
+<div id="day2" class="blue"><div class="wrap two">
+<div class="stack"><div class="glass"><h2>Čo dnes zavážilo</h2><p class="muted">Dobre aj zle. Časom z toho uvidíte súvislosti.</p><div class="chips" id="tags" style="margin-top:14px"></div></div>
+<div class="glass"><h2>Malé kroky</h2><p class="muted">Vyberte si len to, na čo máte silu. Aj jeden stačí a nič nemusíte.</p><div id="steps"></div>
+<form class="add" id="addf"><input id="newstep" maxlength="80" placeholder="Pridať vlastný krok" aria-label="Vlastný krok"><button>Pridať</button></form></div></div>
+<div class="stack"><div class="glass"><h2>Tri dobré veci</h2><p class="muted">Aj celkom malé. Ak dnes žiadna nie je, nechajte prázdne.</p><div class="good"><input id="g0" class="dayf" maxlength="200" aria-label="Prvá dobrá vec" placeholder="Napríklad teplý čaj"><input id="g1" class="dayf" maxlength="200" aria-label="Druhá dobrá vec"><input id="g2" class="dayf" maxlength="200" aria-label="Tretia dobrá vec"></div></div>
+<div class="glass"><h2><label for="note">Poznámka</label></h2><p class="muted">Čo pomohlo, čo bolo ťažké?</p><textarea id="note" class="dayf" maxlength="4000"></textarea>
+<p class="muted" id="status" role="status">Načítavam záznamy…</p><button id="del" hidden style="margin-top:14px">Vymazať záznam tohto dňa</button></div></div>
+</div></div>
+</section>
+
+<section id="v-upokojenie" class="page" hidden style="background:linear-gradient(180deg,#010a17,#0a4267 50%,#20658e)">
+<style>
+.orb{width:260px;height:260px;border-radius:50%;padding:0;display:grid;place-items:center}
+.orb div{grid-area:1/1;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#fff,#d8ecf5 45%,#8cc3d9 100%);transform:scale(.5);transition:transform 1s ease-in-out}
+.orb b{grid-area:1/1;z-index:1;color:#010a17;font:400 28px "Instrument Serif",serif}
+#v-upokojenie .glass.orb{margin:22px auto}.br{text-align:center}.br .chips{justify-content:center;margin-top:12px}
+input[type=range]{appearance:none;-webkit-appearance:none;height:44px;background:linear-gradient(#ffffff73,#ffffff73) center/100% 3px no-repeat;border:0;padding:0;border-radius:0}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff}input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff}
+#sense b{display:block;font:400 74px/1 "Instrument Serif",serif}#sense p{font-size:19px;min-height:3.2em;margin:6px 0 14px}
+</style>
+<div class="wrap"><h1>Na chvíľu spomaľte</h1><p class="lead">Vyberte si jedno. Nič z toho nemusíte dokončiť.</p>
+<div class="two" style="margin-top:28px"><div class="glass br"><h2>Dych</h2><p class="muted" id="bdesc"></p><div class="chips" id="pats"></div>
+<div class="orb glass"><div id="orb"></div><b id="btxt" aria-live="polite"></b></div>
+<button id="bgo" class="white" style="min-width:170px">Začať</button><div class="chips" id="mins"></div>
+<p class="muted" id="bleft" style="margin-top:14px">Ak sa vám zatočí hlava, prestaňte a dýchajte tak, ako je vám príjemné.</p></div>
+<div class="stack"><div class="glass"><h2>Zvuky</h2><div class="chips" id="sounds" style="margin-top:8px"></div><label for="vol" class="muted" style="display:block;margin-top:14px">Hlasitosť</label><input type="range" id="vol" min="0" max="100" value="45"><p class="muted" id="smsg" role="status"></p></div>
+<div class="glass" id="sense"><h2>Päť zmyslov</h2><p class="muted" style="font-size:15px;min-height:0">Pomáha vrátiť pozornosť k tomu, čo je okolo vás.</p><b id="sn"></b><p id="st" aria-live="polite"></p><div class="chips"><button id="sback">Späť</button><button id="snext" class="white">Ďalej</button></div></div></div></div></div>
+</section>
+
+<section id="v-myslienky" class="page" hidden style="background:linear-gradient(180deg,#130c1c,#3b2340 60%,#8c4a58)">
+<div class="wrap"><h1>Myšlienka nie je fakt</h1><p class="lead">Napíšte si ju a skúste sa na ňu pozrieť s odstupom. Ak vám napadá smrť alebo ublížiť si, nezostávajte s tým sami a otvorte <a href="#pomoc">Pomoc</a>.</p>
+<div class="two" style="margin-top:28px"><form class="glass" id="tform" style="background:#0a060899"><h2>Nový zápis</h2>
+<label class="f">Čo sa stalo?<input id="t0" maxlength="300"></label><label class="f">Čo mi pri tom napadlo?<textarea id="t1" maxlength="1000"></textarea></label>
+<label class="f">Čo tejto myšlienke nezodpovedá?<textarea id="t2" maxlength="1000"></textarea></label><label class="f">Čo by som v tejto situácii povedal(a) blízkemu človeku?<textarea id="t3" maxlength="1000"></textarea></label>
+<div class="acts"><button class="white">Uložiť zápis</button></div><p class="muted" id="tmsg" role="status" style="margin-top:10px"></p></form>
+<div class="glass" style="background:#0a060899"><h2>Uložené zápisy</h2><div id="tlist"></div></div></div></div>
+</section>
+
+<section id="v-prehlad" class="blue page" hidden>
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,10px);margin:16px 0}.cal span{text-align:center;font-size:14px;color:#ffffffc7}
+.cal button{padding:0;min-height:0;aspect-ratio:1;border-radius:50%;background:none;border:1px solid #ffffff33;font-size:15px}.cal .now{outline:2px solid #fff;outline-offset:2px}
+.m1,.m2,.m3,.m4,.m5{border:0!important}.m1{background:#5b3a73!important}.m2{background:#8c4a58!important}.m3{background:#d98a6c!important;color:#000}.m4{background:#ffd08f!important;color:#000}.m5{background:#fff!important;color:#000}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.mhead h2{margin:0;text-align:center;font-size:30px}.mhead button{padding:0;width:44px;font-size:22px}
+.ins{padding:12px 0;border-top:1px solid #ffffff33}.ins i{display:block;height:8px;border-radius:9px;margin-top:8px;background:linear-gradient(90deg,#ffd08f var(--p),#ffffff33 var(--p))}
+.row{display:block;width:100%;text-align:left;margin-top:8px;padding:14px 20px;border-radius:22px;font-weight:400}.row b{font-weight:600}.row span{display:block;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+</style>
+<div class="wrap"><h1>Ako sa vám darilo</h1><p class="lead" id="sum"></p>
+<div class="two" style="margin-top:28px"><div class="stack"><div class="glass"><div class="mhead"><button id="mprev" aria-label="Predchádzajúci mesiac">‹</button><h2 id="mname"></h2><button id="mnext" aria-label="Nasledujúci mesiac">›</button></div><div class="cal" id="cal"></div><div class="key" id="key"></div></div>
+<div class="glass"><h2>Súvislosti</h2><p class="muted" id="inote"></p><div id="ins" style="margin-top:12px"></div></div></div>
+<div class="glass"><h2>Záznamy</h2><input id="find" type="search" placeholder="Hľadať v záznamoch" aria-label="Hľadať v záznamoch"><div id="rows"></div>
+<div class="acts"><button class="white" id="copy">Kopírovať pre lekára</button><button id="save">Uložiť zálohu</button><button id="load">Načítať zálohu</button><button id="wipe">Vymazať všetko</button></div><input type="file" id="file" accept=".json,application/json" hidden>
+<div id="sure" hidden style="margin-top:16px"><p>Natrvalo vymazať denník, myšlienky aj plán pomoci? Nedá sa to vrátiť.</p><div class="acts" style="margin-top:10px"><button class="white" id="yes">Áno, vymazať</button><button id="no">Nechať</button></div></div>
+<p class="muted" id="msg" role="status" style="margin-top:12px"></p></div></div></div>
+</section>
+
+<section id="v-pomoc" hidden style="min-height:100vh;background:linear-gradient(180deg,#130c1c,#3b2340 60%,#8c4a58)">
+<style>
+#v-pomoc .glass{background:#0a0608a6}#v-pomoc .two{margin-top:20px}
+.sos{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:center;margin-top:28px;background:#fff!important;color:#000}.sos a{color:#000;font:400 88px/1 "Instrument Serif",serif}.sos p{flex:1 1 260px}
+.call{display:inline-block;background:#fff;color:#000;border-radius:99px;padding:11px 24px;text-decoration:none;font-weight:500}
+.tel{padding:16px 0}.tel+.tel{border-top:1px solid #ffffff33}.tel h3{font-size:16px;font-weight:500}.tel>a{font:400 40px/1.25 "Instrument Serif",serif;white-space:nowrap}
+</style>
+<div class="wrap"><h1>Nie ste na to sami</h1>
+<div class="glass sos"><a href="tel:112">112</a><p><b>Pri ohrození života volajte hneď.</b> Platí to aj vtedy, keď hrozí, že si ublížite. Ak sa dá, nezostávajte sami a zavolajte niekoho k sebe.</p></div>
+<div class="two"><div class="glass"><h2>Niekto vás vypočuje</h2>
+<div class="tel"><h3>Krízová linka pomoci IPčko</h3><a href="tel:0800500333">0800 500 333</a><p>Nepretržite, aj cez chat a e-mail na <a href="https://ipcko.sk">ipcko.sk</a>.</p></div>
+<div class="tel"><h3>Linka dôvery Nezábudka</h3><a href="tel:0800800566">0800 800 566</a><p>Viac na <a href="https://linkanezabudka.sk">linkanezabudka.sk</a>.</p></div></div>
+<div class="glass"><h2>Kedy za odborníkom</h2><p>Ak smútok alebo strata záujmu trvá väčšinu dňa dlhšie než dva týždne alebo vám sťažuje bežný život, ozvite sa všeobecnému lekárovi, psychológovi alebo psychiatrovi. Pri myšlienkach na smrť nečakajte.</p>
+<p class="muted" style="margin-top:16px">Svitanie je denník. Neurčuje diagnózu a nenahrádza liečbu. Vaše záznamy nikto nesleduje, preto pri nich nikto nezavolá pomoc za vás.</p></div></div>
+<div class="glass" id="plan" style="margin-top:20px"><h2>Môj plán na ťažké chvíle</h2><p class="muted">Vyplňte ho, keď je vám lepšie, pokojne aj s niekým, komu dôverujete. Ukladá sa sám.</p>
+<div class="two" style="margin-top:0;gap:0 24px"><label class="f">Podľa čoho spoznám, že mi je horšie<textarea id="p0" class="planf" maxlength="1000"></textarea></label><label class="f">Čo mi vie trochu uľaviť<textarea id="p1" class="planf" maxlength="1000"></textarea></label>
+<label class="f">Kde a s kým sa cítim bezpečne<textarea id="p2" class="planf" maxlength="1000"></textarea></label><label class="f">Na čom a na kom mi záleží<textarea id="p3" class="planf" maxlength="1000"></textarea></label>
+<label class="f">Komu zavolám<input id="p4" class="planf" maxlength="80" placeholder="Meno"></label><label class="f">Telefón<input id="p5" class="planf" type="tel" maxlength="30"></label></div>
+<div class="acts"><a id="pcall" class="call" hidden></a></div><p class="muted" id="pmsg" role="status" style="margin-top:10px"></p></div></div>
+</section>
+</main>
+
+<script>{
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const MOOD=['','Veľmi ťažko','Ťažko','Tak-tak','Dobre','Veľmi dobre'];
+const BASE=['Vyjsť na chvíľu na denné svetlo','Krátka prechádzka','Ozvať sa niekomu blízkemu','Vybaviť jednu drobnosť','Urobiť si niečo príjemné','Pustiť si obľúbenú hudbu'];
+const TAGS=['Rodina','Priatelia','Práca','Škola','Samota','Pohyb','Príroda','Oddych','Zdravie','Peniaze'];
+const VIEWS=['uvod','dnes','upokojenie','myslienky','prehlad','pomoc'];
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const shift=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date()),nice=k=>parse(k).toLocaleDateString('sk-SK',{weekday:'long',day:'numeric',month:'long'});
+const isDay=id=>/^\d{4}-\d\d-\d\d$/.test(id);
+// every saved thing is one row: a day (its date), a thought (t-…), plan, settings
+let rows={},picked=null,ready=false,col=null,dayT=0,dayDirty=null,planT=0,planDirty=false,view='uvod',month=null;
+const cur=()=>picked||today(),rec=k=>rows[k]||{},days=()=>Object.keys(rows).filter(isDay).sort();
+const custom=()=>rec('settings').custom||[];
+const face=n=>`<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M12.500 14v1M23.500 14v1M11 ${[0,25,24,23,21.500,21][n]}Q18 ${[0,17,20.500,23,27,31][n]} 25 ${[0,25,24,23,21.500,21][n]}"/></svg>`;
+
+// storage: private rows of the signed-in person, or this browser when those are not available
+const LS='svitanie-v2',tail={},pend={};
+const say=t=>{for(const i of['status','tmsg','pmsg'])$(i).textContent=t};
+const put=(id,val)=>{
+  if(val)rows[id]=val;else delete rows[id];
+  if(!col){try{localStorage.setItem(LS,JSON.stringify(rows));say('Uložené len v tomto zariadení.');return Promise.resolve(true)}catch{say('V tomto prehliadači sa záznam nedá uložiť. Po zatvorení stránky sa stratí.');return Promise.resolve(false)}}
+  say('Ukladám…');const mine=pend[id]={val};
+  const send=()=>val?col.doc(id).set(val):col.doc(id).delete();
+  const p=(tail[id]||Promise.resolve()).then(send).catch(e=>e?.code==='unavailable'?new Promise(r=>setTimeout(r,900+Math.random()*600)).then(send):Promise.reject(e));
+  tail[id]=p.catch(()=>{});
+  return p.then(()=>{if(pend[id]===mine)delete pend[id];say('Uložené.');return true},()=>{say('Neuložilo sa. Skontrolujte pripojenie a skúste to znova.');return false});
+};
+const change=(k,patch)=>{
+  if(!ready)return;
+  const v={mood:0,note:'',done:[],tags:[],good:[],...rec(k),...patch,date:k,at:Date.now()};
+  put(k,v.mood||v.note||v.done.length||v.tags.length||v.good.some(Boolean)?v:null);draw();
+};
+const flush=()=>{
+  if(!ready)return;
+  if(dayDirty){clearTimeout(dayT);const k=dayDirty;dayDirty=null;change(k,{note:$('note').value,good:[0,1,2].map(i=>$('g'+i).value.trim())})}
+  if(planDirty){clearTimeout(planT);planDirty=false;const f=[0,1,2,3,4,5].map(i=>$('p'+i).value);put('plan',f.some(x=>x.trim())?{f,at:Date.now()}:null);draw()}
+};
+// redraw a list only when it changed, and keep the keyboard focus in it
+const fill=(id,html)=>{const el=$(id);if(el._h===html)return;const a=document.activeElement,at=el.contains(a)?[...a.attributes].find(x=>x.name.startsWith('data-')):null;el._h=html;el.innerHTML=html;if(at)all('#'+id+' ['+at.name+']').find(x=>x.getAttribute(at.name)===at.value)?.focus()};
+
+$('moods').innerHTML=[1,2,3,4,5].map(n=>`<button data-m="${n}" aria-pressed="false">${face(n)}${MOOD[n]}</button>`).join('');
+$('key').innerHTML=[1,2,3,4,5].map(n=>`<span><i class="m${n}"></i>${MOOD[n]}</span>`).join('');
+const last14=()=>Array.from({length:14},(_,i)=>shift(today(),i-13));
+const lows=()=>last14().filter(k=>[1,2].includes(rec(k).mood)).length;
+
+function draw(){
+  const k=cur(),v=rec(k),m=v.mood||0,isT=k===today(),off=ready?'':'disabled';
+  $('dayname').textContent=nice(k);$('next').disabled=isT;$('ask').textContent=isT?'Ako vám je dnes?':'Ako vám bolo?';
+  all('#moods button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.m===m);b.disabled=!ready});
+  $('sun').style.transform=`translate3d(0,${[4,13,9,4,-3,-10][m]}vh,0)`;$('sun').style.opacity=[.85,.6,.7,.85,1,1][m];
+  const low=m===1,many=lows()>=7;
+  $('care').hidden=!(low||many);$('careh').textContent=low?'Je to teraz naozaj ťažké':'Ťažkých dní bolo v poslednom čase viac';
+  $('caret').textContent=low?'Nemusíte na to byť sami. Ak vám napadá, že by ste nechceli žiť alebo by ste si ublížili, ozvite sa niekomu hneď teraz.':'Stojí za to povedať o tom lekárovi alebo psychológovi. V Prehľade si môžete záznamy skopírovať a ukázať mu ich.';
+  const tg=v.tags||[],dn=v.done||[],cs=custom();
+  fill('tags',TAGS.map(t=>`<button data-t="${t}" aria-pressed="${tg.includes(t)}" ${off}>${t}</button>`).join(''));
+  fill('steps',[...new Set([...BASE,...cs,...dn])].map(s=>`<div class="step"><button data-s="${esc(s)}" aria-pressed="${dn.includes(s)}" ${off}><i></i><span>${esc(s)}</span></button>${cs.includes(s)?`<button data-x="${esc(s)}" aria-label="Odstrániť krok ${esc(s)}">×</button>`:''}</div>`).join(''));
+  all('.dayf,.planf').forEach(e=>e.disabled=!ready);
+  if(!dayDirty){const set=(i,x)=>{if($(i).value!==x)$(i).value=x};set('note',v.note||'');[0,1,2].forEach(i=>{if($('g'+i).value.trim()!==(v.good?.[i]||''))$('g'+i).value=v.good?.[i]||''})}
+  $('del').hidden=!rows[k];
+  const pf=rec('plan').f||[];if(!planDirty)[0,1,2,3,4,5].forEach(i=>{if($('p'+i).value!==(pf[i]||''))$('p'+i).value=pf[i]||''});
+  const tel=(pf[5]||'').replace(/[^\d+]/g,'');$('pcall').hidden=tel.length<3;$('pcall').href='tel:'+tel;$('pcall').textContent=`Zavolať: ${pf[4]||'blízky človek'}, ${pf[5]||''}`;
+  // overview
+  const D=days(),have=last14().filter(d=>rec(d).mood),good=have.filter(d=>rec(d).mood>3).length;
+  $('sum').textContent=have.length?`Za posledných 14 dní máte náladu zapísanú ${have.length}-krát. Dobrých alebo veľmi dobrých dní: ${good}, ťažkých: ${lows()}.`:'Zatiaľ tu nič nie je. Kalendár sa začne farbiť po prvom zázname na karte Dnes.';
+  const M=month||today().slice(0,7),[y,mo]=M.split('-').map(Number),n=new Date(y,mo,0).getDate(),lead=(new Date(y,mo-1,1).getDay()+6)%7;
+  $('mname').textContent=new Date(y,mo-1,1).toLocaleDateString('sk-SK',{month:'long',year:'numeric'});$('mnext').disabled=M>=today().slice(0,7);
+  fill('cal',['Po','Ut','St','Št','Pi','So','Ne'].map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat(lead)+Array.from({length:n},(_,i)=>{const d=M+'-'+pad(i+1),q=rec(d).mood||0;return`<button data-d="${d}" class="${q?'m'+q:''} ${d===today()?'now':''}" ${d>today()?'disabled':''} aria-label="${nice(d)}: ${q?MOOD[q]:'bez nálady'}">${i+1}</button>`}).join(''));
+  const st=[...TAGS.map(t=>[t,D.filter(d=>rec(d).mood&&rec(d).tags?.includes(t))]),...[...new Set(D.flatMap(d=>rec(d).done||[]))].map(t=>[t,D.filter(d=>rec(d).mood&&rec(d).done?.includes(t))])].filter(x=>x[1].length>=3).map(([t,l])=>[t,l.filter(d=>rec(d).mood>3).length,l.length]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]).slice(0,8);
+  $('inote').textContent=st.length?'Koľko dní bolo dobrých, keď ste si to označili. Ukazuje to súvislosť, nie príčinu.':'Objavia sa, keď si tú istú vec označíte aspoň v troch dňoch s náladou.';
+  fill('ins',st.map(([t,g,c])=>`<div class="ins">${esc(t)}: ${g} z ${c} dní<i style="--p:${Math.round(g/c*100)}%"></i></div>`).join(''));
+  const f=$('find').value.trim().toLowerCase(),hit=d=>{const r=rec(d);return!f||[nice(d),MOOD[r.mood||0],r.note,...(r.tags||[]),...(r.done||[]),...(r.good||[])].join(' ').toLowerCase().includes(f)};
+  const L=D.filter(hit).reverse();
+  fill('rows',L.slice(0,60).map(d=>{const r=rec(d),sub=[...(r.tags||[]),...(r.done||[])];return`<button class="row" data-d="${d}"><b>${nice(d)}${r.mood?' · '+MOOD[r.mood]:''}</b>${sub.length?`<span class="muted">${sub.map(esc).join(', ')}</span>`:''}${r.good?.some(Boolean)?`<span>Dobré veci: ${r.good.filter(Boolean).map(esc).join(', ')}</span>`:''}${r.note?`<span>${esc(r.note)}</span>`:''}</button>`}).join('')+(L.length>60?'<p class="muted" style="margin-top:10px">Zobrazených je 60 najnovších. Staršie nájdete v kalendári alebo hľadaním.</p>':'')||`<p class="muted" style="margin-top:12px">${f?'Nič sa nenašlo.':'Žiadne záznamy.'}</p>`);
+  $('copy').disabled=!D.length;$('save').disabled=!Object.keys(rows).length;$('wipe').disabled=!Object.keys(rows).length;
+  const T=Object.keys(rows).filter(x=>x.startsWith('t-')).sort().reverse(),Q=['Čo sa stalo','Napadlo mi','Nezodpovedá tomu','Blízkemu by som povedal(a)'];
+  fill('tlist',T.map(id=>{const r=rows[id];return`<div class="ins"><b>${nice(key(new Date(r.at)))}</b>${r.f.map((x,i)=>x?`<p style="overflow-wrap:anywhere"><span class="muted">${Q[i]}:</span> ${esc(x)}</p>`:'').join('')}<button data-td="${id}" style="margin-top:10px">Vymazať zápis</button></div>`}).join('')||'<p class="muted">Zatiaľ žiadne. Uložené zápisy sa ukážu tu.</p>');
+}
+function go(v,push){
+  flush();view=VIEWS.includes(v)?v:'uvod';VIEWS.forEach(x=>$('v-'+x).hidden=x!==view);
+  all('[data-tab]').forEach(b=>b.dataset.go===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(view!=='upokojenie')stop();if(push&&location.hash!=='#'+view)location.hash=view;scrollTo(0,0);wake();
+}
+const pick=k=>{flush();picked=k>=today()?null:k;draw()};
+const flip=(a=[],x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
+
+// menu
+const menu=o=>{$('menu').classList.toggle('open',o);$('menu').inert=!o;$('burger').setAttribute('aria-expanded',o);$('burger').setAttribute('aria-label',o?'Zavrieť menu':'Otvoriť menu')};
+$('burger').onclick=()=>menu($('burger').getAttribute('aria-expanded')!=='true');
+$('shade').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,k=cur();
+  if(d.go){menu(false);go(d.go,1)}
+  else if(d.m){flush();change(k,{mood:rec(k).mood===+d.m?0:+d.m})}
+  else if(d.t){flush();change(k,{tags:flip(rec(k).tags,d.t)})}
+  else if(d.s){flush();change(k,{done:flip(rec(k).done,d.s)})}
+  else if(d.x&&ready){put('settings',{custom:custom().filter(x=>x!==d.x)});draw()}
+  else if(d.d){pick(d.d);go('dnes',1)}
+  else if(d.td){const id=d.td,was=rows[id];put(id,null).then(ok=>{if(!ok){rows[id]=was;draw();return}$('tmsg').innerHTML='Zápis je vymazaný. <button type="button" id="tundo">Vrátiť späť</button>';$('tundo').onclick=()=>{put(id,was);draw()}});draw()}
+  else if(d.p){pat=+d.p;stop()}else if(d.n){mins=+d.n;stop()}
+  else if(d.w)sound(playing===d.w?'':d.w);
+});
+$('prev').onclick=()=>pick(shift(cur(),-1));$('next').onclick=()=>pick(shift(cur(),1));
+$('addf').onsubmit=e=>{e.preventDefault();const s=$('newstep').value.trim();if(!s||!ready)return;if(!BASE.includes(s)&&!custom().includes(s))put('settings',{custom:[...custom(),s]});$('newstep').value='';draw()};
+all('.dayf').forEach(e=>{e.oninput=()=>{dayDirty=dayDirty||cur();clearTimeout(dayT);dayT=setTimeout(flush,900)};e.onblur=flush});
+all('.planf').forEach(e=>{e.oninput=()=>{planDirty=true;clearTimeout(planT);planT=setTimeout(flush,900)};e.onblur=flush});
+$('tform').onsubmit=async e=>{e.preventDefault();if(!ready)return;const f=[0,1,2,3].map(i=>$('t'+i).value.trim());if(!f.some(Boolean)){$('tmsg').textContent='Napíšte aspoň jednu vec.';return}
+  const id='t-'+Date.now(),p=put(id,{f,at:Date.now()});draw();if(await p)[0,1,2,3].forEach(i=>{if($('t'+i).value.trim()===f[i])$('t'+i).value=''});else{delete rows[id];delete pend[id];draw()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else draw()});
+const mon=n=>{const[y,m]=(month||today().slice(0,7)).split('-').map(Number);month=key(new Date(y,m-1+n,1)).slice(0,7);draw()};
+$('mprev').onclick=()=>mon(-1);$('mnext').onclick=()=>mon(1);$('find').oninput=draw;
+$('del').onclick=()=>{flush();const k=cur(),was=rows[k];put(k,null).then(ok=>{if(!ok){rows[k]=was;draw();return}$('status').innerHTML='Záznam je vymazaný. <button id="undo">Vrátiť späť</button>';$('undo').onclick=()=>change(k,was)});draw()};
+$('wipe').onclick=()=>$('sure').hidden=false;$('no').onclick=()=>$('sure').hidden=true;
+$('yes').onclick=async()=>{
+  $('sure').hidden=true;$('msg').textContent='Mažem…';let ok=true;
+  for(const k of Object.keys(rows)){const was=rows[k];if(!await put(k,null)){rows[k]=was;delete pend[k];ok=false}}
+  if(ok)try{localStorage.removeItem(LS);localStorage.removeItem('svitanie-v1')}catch{}
+  $('msg').textContent=ok?'Všetko je vymazané.':'Niektoré záznamy sa nepodarilo vymazať. Skúste to znova.';draw()};
+$('copy').onclick=async()=>{
+  const t=days().map(k=>{const v=rows[k];return[nice(k)+' '+k.slice(0,4)+': '+(MOOD[v.mood]||'bez nálady'),v.tags?.length?'  Zavážilo: '+v.tags.join(', '):'',v.done?.length?'  Kroky: '+v.done.join(', '):'',v.good?.some(Boolean)?'  Dobré veci: '+v.good.filter(Boolean).join(', '):'',v.note?'  Poznámka: '+v.note:''].filter(Boolean).join('\n')}).join('\n');
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='Skopírované. Obsahuje aj poznámky, preto si text pred odoslaním prejdite.'}catch{$('msg').textContent='Kopírovanie sa nepodarilo.'}};
+
+// backup file: saved and read here, nothing is uploaded
+$('save').onclick=()=>{flush();const u=URL.createObjectURL(new Blob([JSON.stringify({app:'svitanie',v:1,rows},null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='svitanie-zaloha-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2e4);$('msg').textContent='Záloha obsahuje všetky vaše zápisy. Uložte ju na bezpečné miesto.'};
+$('load').onclick=()=>$('file').click();
+const strs=x=>Array.isArray(x)?x.filter(y=>typeof y==='string').map(y=>y.slice(0,4000)):[],stamp=x=>Number.isFinite(x)?x:0;
+$('file').onchange=async()=>{
+  const f=$('file').files[0];$('file').value='';if(!f)return;
+  try{
+    const o=JSON.parse(await f.text());if(o.app!=='svitanie'||!o.rows||typeof o.rows!=='object')throw 0;
+    flush();const next={...rows};let n=0;
+    for(const[k,v]of Object.entries(o.rows)){
+      if(!v||typeof v!=='object')continue;let x=null;
+      if(isDay(k))x={mood:[1,2,3,4,5].includes(v.mood)?v.mood:0,note:typeof v.note==='string'?v.note.slice(0,4000):'',done:strs(v.done),tags:strs(v.tags),good:strs(v.good).slice(0,3),date:k,at:stamp(v.at)};
+      else if(/^t-\d+$/.test(k)&&stamp(v.at))x={f:strs(v.f).slice(0,4),at:v.at};
+      else if(k==='plan')x={f:strs(v.f).slice(0,6),at:stamp(v.at)};
+      else if(k==='settings'){next.settings={custom:[...new Set([...custom(),...strs(v.custom)])]};continue}
+      if(x&&(!next[k]||x.at>(next[k].at||0))){next[k]=x;n++}
+    }
+    localStorage.setItem(LS,JSON.stringify(next));rows=next;draw();$('msg').textContent=n?'Záloha je načítaná. Pridané alebo obnovené zápisy: '+n+'.':'Záloha neobsahuje nič novšie, než už máte.';
+  }catch{$('msg').textContent='Súbor sa nepodarilo načítať. Vyberte zálohu uloženú zo Svitania.'}
+};
+
+// breathing: [name, note, [phase, seconds, open]…]
+const PAT=[['Pokojný','Nádych 4 sekundy, pomalý výdych 6 sekúnd.',[['Nádych',4,1],['Výdych',6,0]]],['Rovnomerný','Nádych 5 sekúnd, výdych 5 sekúnd.',[['Nádych',5,1],['Výdych',5,0]]],['Štvorcový','Nádych, zadržanie, výdych a pauza po 4 sekundy.',[['Nádych',4,1],['Zadržte',4,1],['Výdych',4,0],['Pauza',4,0]]]];
+let pat=0,mins=2,bt=0;
+function stop(t){
+  clearInterval(bt);bt=0;$('orb').style.transform='';$('btxt').textContent=t||'Pripravené';$('bgo').textContent='Začať';$('bdesc').textContent=PAT[pat][1];
+  fill('pats',PAT.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===pat}">${p[0]}</button>`).join(''));
+  fill('mins',[1,2,5].map(n=>`<button data-n="${n}" aria-pressed="${n===mins}">${n} min</button>`).join(''));
+}
+$('bgo').onclick=()=>{
+  if(bt)return stop();
+  const t0=Date.now(),ph=PAT[pat][2],len=ph.reduce((a,p)=>a+p[1],0);let was=-1;$('bgo').textContent='Skončiť';
+  const tick=()=>{const s=(Date.now()-t0)/1000;let u=s%len,i=0;while(u>=ph[i][1])u-=ph[i++][1];
+    if(s>=mins*60)return stop('Hotovo');
+    if(i!==was){was=i;$('btxt').textContent=ph[i][0];$('orb').style.transitionDuration=ph[i][1]+'s';$('orb').style.transform=ph[i][2]?'scale(1)':'scale(.5)'}};
+  bt=setInterval(tick,100);tick()};
+
+// sounds, made in the browser from noise
+const SND={vlny:'Vlny',dazd:'Dážď',vietor:'Vietor'};let ac=null,out=null,live=[],playing='';
+function sound(w){
+  try{
+    live.forEach(n=>{try{n.stop()}catch{}n.disconnect()});live=[];playing='';
+    if(w){
+      if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination)}
+      ac.resume();vol();
+      const n=ac.sampleRate*8,buf=ac.createBuffer(1,n,ac.sampleRate),a=buf.getChannelData(0);let b=0;
+      for(let i=0;i<n;i++){const x=Math.random()*2-1;b=(b+.02*x)/1.02;a[i]=w==='dazd'?x*.22:b*3}
+      for(let i=0;i<4000;i++)a[i]=a[i]*i/4000+a[n-4000+i]*(1-i/4000);
+      const src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.loopEnd=(n-4000)/ac.sampleRate;
+      const f=ac.createBiquadFilter(),g=ac.createGain();f.type={vlny:'lowpass',dazd:'highpass',vietor:'bandpass'}[w];f.frequency.value={vlny:700,dazd:1600,vietor:420}[w];f.Q.value=w==='vietor'?1.4:.5;g.gain.value=w==='dazd'?.35:.5;
+      src.connect(f).connect(g).connect(out);src.start();live=[src,f,g];
+      const lfo=(hz,amt,to)=>{const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=hz;q.gain.value=amt;o.connect(q).connect(to);o.start();live.push(o,q)};
+      if(w==='vlny'){lfo(.11,.36,g.gain);lfo(.11,320,f.frequency)}if(w==='vietor'){lfo(.07,.25,g.gain);lfo(.13,190,f.frequency)}
+      playing=w;
+    }
+    $('smsg').textContent=playing?'Hrá: '+SND[playing]+'. Ak nič nepočujete, vypnite na iPhone tichý režim.':'';
+  }catch{$('smsg').textContent='V tomto prehliadači sa zvuk nedá prehrať.'}
+  fill('sounds',Object.keys(SND).map(k=>`<button data-w="${k}" aria-pressed="${k===playing}">${SND[k]}</button>`).join(''));
+  $('hsound').setAttribute('aria-pressed',!!playing);$('hstate').textContent=playing?'vypnúť':'zapnúť';
+}
+const vol=()=>{if(out)out.gain.value=(+$('vol').value/100)**1.6};
+$('vol').oninput=vol;$('hsound').onclick=()=>sound(playing?'':'vlny');
+
+const SEN=[[5,'vecí, ktoré vidíte. Pomenujte si ich.'],[4,'veci, ktorých sa môžete dotknúť. Aké sú na dotyk?'],[3,'zvuky, ktoré počujete, aj tie vzdialené.'],[2,'vône, ktoré cítite alebo máte radi.'],[1,'vec, ktorú by ste si teraz radi ochutnali alebo dopriali.'],['Hotovo','Všimnite si, ako sa teraz cítite. Pokojne začnite znova.']];let sen=0;
+const sense=n=>{sen=n;$('sn').textContent=SEN[n][0];$('st').textContent=SEN[n][1];$('sback').disabled=!n;$('snext').textContent=n===5?'Znova':'Ďalej'};
+$('snext').onclick=()=>sense((sen+1)%6);$('sback').onclick=()=>sense(sen-1);
+
+// clouds: soft puffs painted once, then only moved
+const paint=(c,seed)=>{
+  const g=c.getContext('2d'),W=c.width,H=c.height,sea=c.dataset.k==='sea',lit=c.dataset.lit,sh=c.dataset.sh;let s=seed;
+  const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const puff=(x,y,q,col,a)=>{const f=g.createRadialGradient(x,y,0,x,y,q);f.addColorStop(0,`rgba(${col},${a})`);f.addColorStop(.5,`rgba(${col},${a*.55})`);f.addColorStop(1,`rgba(${col},0)`);g.fillStyle=f;g.fillRect(x-q,y-q,2*q,2*q)};
+  const heads=Array.from({length:sea?15:7},(_,i)=>sea?[W*(i+rnd()*.6)/14,H*(.42+rnd()*.22),H*(.16+rnd()*.17)]:[W*(.24+i*.087),H*(.62-Math.sin((i+.6)/7*3.1)*.25+rnd()*.06),H*(.13+rnd()*.1)]);
+  if(sea){const f=g.createLinearGradient(0,H*.45,0,H*.85);f.addColorStop(0,`rgba(${sh},0)`);f.addColorStop(1,`rgba(${sh},1)`);g.fillStyle=f;g.fillRect(0,0,W,H)}
+  for(const[x,y,q]of heads){
+    for(let i=0;i<46;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*q;puff(x+Math.cos(a)*d*1.5,y+q*.35+Math.sin(a)*d*.8,q*(.35+rnd()*.4),sh,.2)}
+    for(let i=0;i<60;i++){const a=3.14+rnd()*3.14,d=q*(.55+rnd()*.42);puff(x+Math.cos(a)*d*1.25,y+q*.2+Math.sin(a)*d,q*(.13+rnd()*.26),lit,.2)}
+  }
+};
+
+const inked={};all('canvas').forEach(c=>{const k=c.width+c.dataset.k+c.dataset.lit;if(inked[k])c.getContext('2d').drawImage(inked[k],0,0);else{inked[k]=c;paint(c,c.height===420?90217:c.width===900?3313:4711)}});
+// parallax with lerp; the loop sleeps once everything has settled
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,P={r:120,x:-200,y:0};let raf=0;
+const lerp=(a,b,f)=>a+(b-a)*f;
+function frame(){
+  raf=0;const el=$('quote'),b=el.getBoundingClientRect();if(!b.height)return;
+  const p=Math.min(1,Math.max(0,(innerHeight-b.top)/(innerHeight+b.height))),on=p>.12&&p<.92,T={r:120-280*p,x:on?0:-200,y:-50*p};
+  P.r=lerp(P.r,T.r,calm?1:.06);P.x=lerp(P.x,T.x,calm?1:.04);P.y=lerp(P.y,T.y,calm?1:.04);
+  $('bow').style.transform=`translate3d(0,${P.r}px,0)`;
+  $('cl').style.transform=`translate3d(${P.x}px,${P.y}px,0)`;$('cr').style.transform=`translate3d(${-P.x}px,${P.y}px,0) scaleX(-1)`;
+  $('cl').style.opacity=$('cr').style.opacity=1-Math.abs(P.x)/200;
+  if(Math.abs(P.r-T.r)+Math.abs(P.x-T.x)+Math.abs(P.y-T.y)>.3)wake();
+}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);
+
+
+sound('');sense(0);stop();
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const start=async()=>{
+  go(location.hash.slice(1));draw();
+  const open=()=>{ready=true;flush();draw()};
+  const slow=setTimeout(()=>{if(!ready)say('Záznamy sa zatiaľ nenačítali. Upokojenie a kontakty na pomoc fungujú aj tak.')},10000);
+  try{
+    try{rows=JSON.parse(localStorage.getItem(LS))||{}}catch{}
+    say('Záznamy sa ukladajú len v tomto zariadení.');clearTimeout(slow);open();
+  }catch{clearTimeout(slow);say('Záznamy sa nepodarilo načítať. Obnovte stránku.')}
+};
+start();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script>
+</body></html>
