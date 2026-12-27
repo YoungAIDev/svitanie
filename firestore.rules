@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Každý prihlásený používateľ má prístup len k vlastným záznamom.
+    // Všetko ostatné je zakázané.
+    match /users/{uid}/rows/{id} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['mood', 'note', 'done', 'tags', 'good', 'date', 'at', 'f', 'custom']);
+    }
+  }
+}
